@@ -1,7 +1,7 @@
 ---
 description: Run Omarchy/shell reloads yourself after config or plugin edits
 globs: "**/.config/omarchy/**,**/.config/hypr/**,**/omarchy/plugins/**,**/.config/alacritty/**,**/.config/foot/**,**/.config/kitty/**,**/.config/ghostty/**"
-alwaysApply: false
+alwaysApply: true
 ---
 
 # Omarchy — reload after changes
