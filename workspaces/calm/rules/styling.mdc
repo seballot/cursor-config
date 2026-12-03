@@ -1,0 +1,23 @@
+---
+description: Styling — BS5 utilities over new SCSS, icons, Bootstrap version per layout
+globs: "**/*.scss,**/*.css,**/*.haml,**/*.erb,**/*.vue"
+alwaysApply: false
+---
+
+# Styling
+
+## Bootstrap and layout
+
+- **Myvipassana layout** (`mvip`, `rides`): use **Bootstrap 5** components with the **custom theme** from the design standard.
+- **Everywhere else**: use **Bootstrap 3** components for structural UI (buttons, forms, grids, etc.).
+
+**Bootstrap 5 utility classes** (`d-flex`, `p-3`, `gap-2`, etc.) are available **app-wide**. Prefer them in markup instead of new SCSS for spacing, flex, display, and similar tweaks.
+
+## Before writing any CSS declaration
+
+Check the declaration is not already a Bootstrap 5 utility.
+
+## Icons
+
+- **`mvip`**: custom inline SVG via `mvip_icon` in `engines/mvip/app/helpers/mvip/icons_helper.rb` (Lucide-style paths).
+- **Rest of CALM**: Glyphicons and Font Awesome 5. **Prefer Font Awesome** for new code; Glyphicons are legacy and will be removed over time.

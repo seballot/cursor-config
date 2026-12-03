@@ -1,0 +1,44 @@
+---
+description: Markdown docs — readable without preview; sparse tables
+globs: doc/**/*.md,.agents/**/*.md
+alwaysApply: false
+---
+
+# Markdown documentation
+
+Optimize for **raw file readability** in the editor (no preview required).
+
+## Agent obligation
+
+When you **create or edit** any file matching `doc/**/*.md` or `.agents/**/*.md`:
+
+1. Apply this rule **before writing** (not only after a user complaint).
+2. **Default: no markdown tables.** Use `**Label:** value` list lines or `###` subsections.
+3. A table is allowed only if every row is ≤ 80 chars and cells stay short (see below).
+4. Before finishing, scan the diff for `|` at line start; restructure anything that violates § Tables.
+
+## Tables
+
+- **Avoid tables by default.** Prefer headings, short paragraphs, and bullet lists.
+- Use a table only when comparing **many items on the same few dimensions** (e.g. 3+ rows, 2–3 short columns). One-off facts belong in prose or a list, not a table.
+- Keep **each table row line ≤ 80 characters** (including `|`). If a cell would exceed that, do not widen the table—restructure.
+- Prefer **narrow tables** (≤ 3 columns). Split wide comparisons into separate subsections (e.g. `### Option 1`, `### Option 2`) instead of one huge matrix.
+
+### When a table row would be too long
+
+- Use a **subsection per option** with bullets for attributes, or
+- A **two-column table** only if both cells stay short; otherwise use a list:
+  - **Seat:** join table `course_applications_seats` → template `Plan::Seat`
+  - **Cell:** `course_applications.cell_id` → template `Plan::Cell`
+
+### Example
+
+```markdown
+<!-- ❌ Hard to read in source: one 120+ char row -->
+
+| Seat (0-N) | Join table `course_applications_seats` (`course_application_id`, `seat_id`) → `Plan::Seat` on the layout template |
+
+<!-- ✅ Same information, scannable -->
+
+**Seat (0–N):** `course_applications_seats` → template `Plan::Seat`
+```

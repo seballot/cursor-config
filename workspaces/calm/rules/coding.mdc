@@ -1,0 +1,17 @@
+---
+description: Coding rules. Always apply those rules, for all the files
+alwaysApply: true
+---
+
+## Colocate one-off logic
+
+Do **not** extract a one-liner into a helper, view helper, or model method when it is used **only once**. Put the expression or logic **directly where it is needed** (view, controller, caller).
+
+Extract only when the same logic is **reused** in multiple places, or when a named abstraction clearly clarifies non-obvious behavior.
+
+## Comments
+
+- Code should mostly be **self-explanatory** (clear names, small methods). **Do not** add comments that restate what the code already says.
+- Comment only **non-obvious** business rules, invariants, or technical constraints (including non-obvious "why", not step-by-step "what").
+- Prefer deleting a redundant comment over leaving noise when touching nearby code.
+- In HAML templates, adds **short one line comments (1-3 words)** naming DOM blocks (e.g. `/ Header panel`, `/ Person tabs`) so the file is easy to scan.

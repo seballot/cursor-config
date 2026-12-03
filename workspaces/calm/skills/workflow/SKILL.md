@@ -3,7 +3,6 @@ name: workflow
 description: >-
   Workflow for calm tickets. Use when starting or finishing a
   Redmine issue/ticket.
-  Location: .cursor/skills/create-pr/SKILL.md
   Triggers on ticket numbers (e.g #1234), redmine.calm.dhamma.org links
 ---
 
